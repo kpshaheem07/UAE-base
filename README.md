@@ -1,0 +1,32 @@
+# UAE Journey OS
+
+React + Vite + Tailwind + Supabase, deployed on Vercel.
+
+## Status
+**Phase 1 (Foundation) is complete:** auth, design system, responsive navigation, database with Row Level Security, live dashboard, settings.
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1 | Foundation | Done |
+| 2 | Career: companies, jobs, CVs, interviews, follow-ups | Next |
+| 3 | Calendar, tasks, habits, journal | Planned |
+| 4 | UAE map | Planned |
+| 5 | Transport | Planned |
+| 6 | Document vault | Planned |
+| 7 | Finance | Planned |
+| 8 | Personal management, emergency centre | Planned |
+| 9 | AI assistant, global search, offline, notifications | Planned |
+| 10 | Testing and hardening | Planned |
+
+## Run locally
+```
+npm install
+cp .env.example .env     # add your Supabase URL and anon key
+npm run dev
+```
+
+## Setup
+1. Create a Supabase project and run `supabase/migrations/0001_foundation.sql` in the SQL Editor.
+2. Put the Project URL and **anon** key in `.env` (never the service_role key).
+3. Push to GitHub, import into Vercel, add the same two variables, deploy.
+4. Supabase → Authentication → URL Configuration: set Site URL to your Vercel URL.
