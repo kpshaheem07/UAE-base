@@ -16,18 +16,23 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     applyTheme(localStorage.getItem('theme') || 'dark')
     if (!supabase) return setLoading(false)
-    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setLoading(false) })
+    supabase.auth.getSession().then(({ data }) => setSession(data.session)).catch(() => {}).finally(() => setLoading(false))
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
     return () => sub.subscription.unsubscribe()
   }, [])
 
   useEffect(() => {
     if (!session) return setSettings(null)
-    supabase.from('user_settings').select('*').eq('user_id', session.user.id).maybeSingle()
-      .then(({ data }) => {
-        setSettings(data)
-        if (data?.theme) { applyTheme(data.theme); localStorage.setItem('theme', data.theme) }
-      })
+    ;(async () => {
+      const id = session.user.id
+      let { data } = await supabase.from('user_settings').select('*').eq('user_id', id).maybeSingle()
+      if (!data) { // account created before the database was ready: create its rows now
+        await supabase.from('profiles').upsert({ id })
+        data = (await supabase.from('user_settings').upsert({ user_id: id }).select().single()).data
+      }
+      setSettings(data)
+      if (data?.theme) { applyTheme(data.theme); localStorage.setItem('theme', data.theme) }
+    })()
   }, [session])
 
   const updateSettings = useCallback(async (patch) => {

@@ -8,7 +8,7 @@ React + Vite + Tailwind + Supabase, deployed on Vercel.
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Foundation | Done |
-| 2 | Career: companies, jobs, CVs, interviews, follow-ups | Next |
+| 2 | Career: companies, jobs, interviews | Done. CV versions and follow-ups come with the Documents phase |
 | 3 | Calendar, tasks, habits, journal | Planned |
 | 4 | UAE map | Planned |
 | 5 | Transport | Planned |

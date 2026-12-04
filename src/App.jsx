@@ -5,6 +5,9 @@ import Layout from './components/Layout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Settings from './pages/Settings'
+import Companies from './pages/Companies'
+import Jobs from './pages/Jobs'
+import Interviews from './pages/Interviews'
 
 function Setup() {
   return (
@@ -29,6 +32,9 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
+        <Route path="companies" element={<Companies />} />
+        <Route path="jobs" element={<Jobs />} />
+        <Route path="interviews" element={<Interviews />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
