@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { LayoutDashboard, Building2, Briefcase, CalendarClock, Settings, PanelLeftClose, PanelLeftOpen, LogOut, Compass } from 'lucide-react'
+import { LayoutDashboard, Building2, Briefcase, CalendarClock, CalendarDays, ListTodo, Footprints, Flame, BookOpen, Settings, PanelLeftClose, PanelLeftOpen, LogOut, Compass } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 // Only modules that are built appear here. Each phase adds its own entries.
@@ -9,6 +9,11 @@ const NAV = [
   { to: '/companies', label: 'Companies', icon: Building2 },
   { to: '/jobs', label: 'Jobs', icon: Briefcase },
   { to: '/interviews', label: 'Interviews', icon: CalendarClock },
+  { to: '/calendar', label: 'Calendar', icon: CalendarDays },
+  { to: '/tasks', label: 'Tasks', icon: ListTodo },
+  { to: '/activities', label: 'Activities', icon: Footprints },
+  { to: '/habits', label: 'Habits', icon: Flame },
+  { to: '/journal', label: 'Journal', icon: BookOpen },
   { to: '/settings', label: 'Settings', icon: Settings }
 ]
 
@@ -28,7 +33,7 @@ export default function Layout() {
           <Compass className="h-5 w-5 shrink-0 text-sand" />
           {!collapsed && <span className="font-semibold">UAE Journey OS</span>}
         </div>
-        <nav className="flex-1 space-y-1 p-2">
+        <nav className="flex-1 space-y-1 overflow-y-auto p-2">
           {NAV.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} className={linkCls} title={label}>
               <Icon className="h-5 w-5 shrink-0" />
@@ -50,9 +55,9 @@ export default function Layout() {
         <main className="flex-1 overflow-y-auto p-4 pb-24 md:p-6 md:pb-6"><Outlet /></main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-panel md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      <nav className="fixed inset-x-0 bottom-0 z-20 flex overflow-x-auto border-t border-line bg-panel md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         {NAV.map(({ to, label, icon: Icon, end }) => (
-          <NavLink key={to} to={to} end={end} className={({ isActive }) => `flex flex-1 flex-col items-center gap-1 py-2.5 text-xs ${isActive ? 'text-sand' : 'text-muted'}`}>
+          <NavLink key={to} to={to} end={end} className={({ isActive }) => `flex min-w-[76px] flex-1 shrink-0 flex-col items-center gap-1 py-2.5 text-xs ${isActive ? 'text-sand' : 'text-muted'}`}>
             <Icon className="h-5 w-5" />{label}
           </NavLink>
         ))}

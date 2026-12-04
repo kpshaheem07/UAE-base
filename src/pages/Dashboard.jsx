@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { Briefcase, CalendarClock, CheckCircle2, ListTodo, MapPin, Route, FileText, Wallet, Building2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import { todayStr } from '../lib/dates'
 
-const today = () => new Date().toISOString().slice(0, 10)
+const today = todayStr
 const count = async (table, build = (q) => q) => {
   const { count, error } = await build(supabase.from(table).select('id', { count: 'exact', head: true }).is('deleted_at', null))
   if (error) throw error
@@ -42,7 +43,7 @@ export default function Dashboard() {
       const n = (i) => (res[i].status === 'fulfilled' ? res[i].value : 0)
       const failed = res.find((r) => r.status === 'rejected')
       const txr = res[11].status === 'fulfilled' && !res[11].value.error ? res[11].value.data : []
-      setWarn(failed ? (failed.reason?.message || String(failed.reason)) : null)
+      setWarn(failed ? (failed.reason?.message || failed.reason?.details || JSON.stringify(failed.reason)) : null)
       setS({ apps: n(0), pending: n(1), selected: n(2), up: n(3), att: n(4), tToday: n(5), tDone: n(6), companies: n(7), places: n(8), journeys: n(9), docs: n(10), income: sumBy(txr, 'income'), expense: sumBy(txr, 'expense') })
     })
     return () => { live = false }

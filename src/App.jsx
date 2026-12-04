@@ -8,6 +8,11 @@ import Settings from './pages/Settings'
 import Companies from './pages/Companies'
 import Jobs from './pages/Jobs'
 import Interviews from './pages/Interviews'
+import Tasks from './pages/Tasks'
+import Activities from './pages/Activities'
+import Calendar from './pages/Calendar'
+import Habits from './pages/Habits'
+import Journal from './pages/Journal'
 
 function Setup() {
   return (
@@ -35,6 +40,11 @@ export default function App() {
         <Route path="companies" element={<Companies />} />
         <Route path="jobs" element={<Jobs />} />
         <Route path="interviews" element={<Interviews />} />
+        <Route path="calendar" element={<Calendar />} />
+        <Route path="tasks" element={<Tasks />} />
+        <Route path="activities" element={<Activities />} />
+        <Route path="habits" element={<Habits />} />
+        <Route path="journal" element={<Journal />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
