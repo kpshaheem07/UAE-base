@@ -13,6 +13,7 @@ import Activities from './pages/Activities'
 import Calendar from './pages/Calendar'
 import Habits from './pages/Habits'
 import Journal from './pages/Journal'
+import MapPage from './pages/MapPage'
 
 function Setup() {
   return (
@@ -45,6 +46,7 @@ export default function App() {
         <Route path="activities" element={<Activities />} />
         <Route path="habits" element={<Habits />} />
         <Route path="journal" element={<Journal />} />
+        <Route path="map" element={<MapPage />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

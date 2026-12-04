@@ -10,7 +10,7 @@ React + Vite + Tailwind + Supabase, deployed on Vercel.
 | 1 | Foundation | Done |
 | 2 | Career: companies, jobs, interviews | Done. CV versions and follow-ups come with the Documents phase |
 | 3 | Calendar, tasks, activities, habits, journal | Done (recurring tasks and reminders still to do) |
-| 4 | UAE map | Planned |
+| 4 | UAE map | Started: search, save places, satellite, my location. Routes, GPS tracking, directions next |
 | 5 | Transport | Planned |
 | 6 | Document vault | Planned |
 | 7 | Finance | Planned |

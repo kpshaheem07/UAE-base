@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { LayoutDashboard, Building2, Briefcase, CalendarClock, CalendarDays, ListTodo, Footprints, Flame, BookOpen, Settings, PanelLeftClose, PanelLeftOpen, LogOut, Compass } from 'lucide-react'
+import { LayoutDashboard, Building2, Briefcase, CalendarClock, CalendarDays, ListTodo, Footprints, Flame, BookOpen, Map as MapIcon, Settings, PanelLeftClose, PanelLeftOpen, LogOut, Compass } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 // Only modules that are built appear here. Each phase adds its own entries.
@@ -14,6 +14,7 @@ const NAV = [
   { to: '/activities', label: 'Activities', icon: Footprints },
   { to: '/habits', label: 'Habits', icon: Flame },
   { to: '/journal', label: 'Journal', icon: BookOpen },
+  { to: '/map', label: 'Map', icon: MapIcon },
   { to: '/settings', label: 'Settings', icon: Settings }
 ]
 
