@@ -18,29 +18,33 @@ export default function Dashboard() {
   const [s, setS] = useState(null)
   const [err, setErr] = useState(null)
 
+  const [warn, setWarn] = useState(null)
+
   useEffect(() => {
     let live = true
-    ;(async () => {
-      try {
-        const open = ['interested', 'saved', 'applied', 'hr_contacted', 'interview_scheduled', 'on_hold', 'no_response']
-        const [apps, pending, selected, up, att, tToday, tDone, companies, places, journeys, docs, tx] = await Promise.all([
-          count('job_applications'),
-          count('job_applications', (q) => q.in('status', open)),
-          count('job_applications', (q) => q.eq('status', 'selected')),
-          count('interviews', (q) => q.eq('attendance_status', 'scheduled').gte('interview_date', today())),
-          count('interviews', (q) => q.eq('attendance_status', 'attended')),
-          count('tasks', (q) => q.eq('due_date', today()).in('status', ['pending', 'in_progress'])),
-          count('tasks', (q) => q.eq('status', 'completed')),
-          count('companies'),
-          count('saved_locations'),
-          count('journeys'),
-          count('documents'),
-          supabase.from('transactions').select('type,amount,currency').is('deleted_at', null).in('type', ['income', 'expense'])
-        ])
-        if (tx.error) throw tx.error
-        if (live) setS({ apps, pending, selected, up, att, tToday, tDone, companies, places, journeys, docs, income: sumBy(tx.data, 'income'), expense: sumBy(tx.data, 'expense') })
-      } catch (e) { if (live) setErr(e.message) }
-    })()
+    const open = ['interested', 'saved', 'applied', 'hr_contacted', 'interview_scheduled', 'on_hold', 'no_response']
+    const wrap = (p) => Promise.race([Promise.resolve(p), new Promise((_, rej) => setTimeout(() => rej(new Error('No answer from the database after 12 seconds')), 12000))])
+    Promise.allSettled([
+      count('job_applications'),
+      count('job_applications', (q) => q.in('status', open)),
+      count('job_applications', (q) => q.eq('status', 'selected')),
+      count('interviews', (q) => q.eq('attendance_status', 'scheduled').gte('interview_date', today())),
+      count('interviews', (q) => q.eq('attendance_status', 'attended')),
+      count('tasks', (q) => q.eq('due_date', today()).in('status', ['pending', 'in_progress'])),
+      count('tasks', (q) => q.eq('status', 'completed')),
+      count('companies'),
+      count('saved_locations'),
+      count('journeys'),
+      count('documents'),
+      supabase.from('transactions').select('type,amount,currency').is('deleted_at', null).in('type', ['income', 'expense'])
+    ].map(wrap)).then((res) => {
+      if (!live) return
+      const n = (i) => (res[i].status === 'fulfilled' ? res[i].value : 0)
+      const failed = res.find((r) => r.status === 'rejected')
+      const txr = res[11].status === 'fulfilled' && !res[11].value.error ? res[11].value.data : []
+      setWarn(failed ? (failed.reason?.message || String(failed.reason)) : null)
+      setS({ apps: n(0), pending: n(1), selected: n(2), up: n(3), att: n(4), tToday: n(5), tDone: n(6), companies: n(7), places: n(8), journeys: n(9), docs: n(10), income: sumBy(txr, 'income'), expense: sumBy(txr, 'expense') })
+    })
     return () => { live = false }
   }, [])
 
@@ -62,6 +66,7 @@ export default function Dashboard() {
         <h1 className="text-2xl font-semibold">Your journey</h1>
         <p className="text-sm text-muted">{user.email}</p>
       </div>
+      {warn && <p className="card border-red-400/50 p-3 text-sm text-red-400">Some numbers could not be loaded: {warn}. Numbers shown as 0 may be wrong until this is fixed.</p>}
       {groups.map((g) => (
         <section key={g.title}>
           <h2 className="mb-3 text-sm font-semibold text-muted">{g.title}</h2>
